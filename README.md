@@ -7,7 +7,7 @@ Gestão de Clínicas Médicas — pacientes, médicos, consultas e prontuários.
 - **Frontend:** React 18 + CSS próprio
 - **Backend:** Node.js + Express + MongoDB (Mongoose)
 - **API:** RESTful com JWT
-- **Testes:** Jest + Supertest
+- **Testes:** Jest
 
 ## Estrutura do Projeto
 ```
