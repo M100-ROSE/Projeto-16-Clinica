@@ -4,38 +4,49 @@ const cors = require('cors');
 const helmet = require('helmet');
 const morgan = require('morgan');
 const mongoose = require('mongoose');
+const { getJwtSecret } = require('./src/utils/jwtSecret');
 
 const app = express();
 const PORT = process.env.PORT || 5000;
 
 app.use(helmet());
 app.use(cors());
-app.use(morgan('dev'));
+if (process.env.NODE_ENV !== 'test') {
+  app.use(morgan('dev'));
+}
 app.use(express.json());
 
+app.get('/api/health', (req, res) => {
+  res.json({ status: 'online', service: 'Clínica Saúde', timestamp: new Date().toISOString() });
+});
 app.use('/api/auth', require('./src/routes/auth'));
 app.use('/api/pacientes', require('./src/routes/pacientes'));
 app.use('/api/medicos', require('./src/routes/medicos'));
 app.use('/api/consultas', require('./src/routes/consultas'));
 app.use('/api/prontuarios', require('./src/routes/prontuarios'));
 
-app.get('/api/health', (req, res) => {
-  res.json({ status: 'online', service: 'Clínica Saúde', timestamp: new Date().toISOString() });
-});
-
 app.use((err, req, res, next) => {
   console.error(err.stack);
-  res.status(500).json({ error: 'Erro interno do servidor' });
+  if (res.headersSent) return next(err);
+  return res.status(500).json({ error: 'Erro interno do servidor' });
 });
 
-if (require.main === module) {
-  mongoose
-    .connect(process.env.MONGO_URI || 'mongodb://localhost:27017/clinica_db')
-    .then(() => {
-      console.log('Conectado ao MongoDB');
-      app.listen(PORT, () => console.log(`Servidor rodando na porta ${PORT}`));
-    })
-    .catch((err) => console.error('Erro ao conectar ao MongoDB:', err));
+async function connectDb(uri = process.env.MONGO_URI || 'mongodb://localhost:27017/clinica_db') {
+  await mongoose.connect(uri);
+  return mongoose.connection;
 }
 
-module.exports = app;
+async function start() {
+  getJwtSecret();
+  await connectDb();
+  return app.listen(PORT, () => console.log(`Servidor rodando na porta ${PORT}`));
+}
+
+if (require.main === module) {
+  start().catch((error) => {
+    console.error('Falha ao iniciar servidor:', error.message);
+    process.exit(1);
+  });
+}
+
+module.exports = { app, connectDb, start };

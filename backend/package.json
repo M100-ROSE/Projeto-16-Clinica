@@ -1,7 +1,7 @@
 {
   "name": "projeto-16-clinica-backend",
   "version": "1.0.0",
-  "description": "Clinica — consultas, pacientes e cálculo de encaixe.",
+  "description": "Clínica — API Express para pacientes, médicos, consultas e prontuários.",
   "main": "server.js",
   "scripts": {
     "start": "node server.js",
@@ -14,13 +14,12 @@
     "dotenv": "^16.3.1",
     "helmet": "^7.0.0",
     "morgan": "^1.10.0",
+    "mongoose": "^8.0.0",
     "jsonwebtoken": "^9.0.2",
-    "bcryptjs": "^2.4.3",
-    "mongoose": "^8.0.0"
+    "bcryptjs": "^2.4.3"
   },
   "devDependencies": {
     "jest": "^29.7.0",
-    "nodemon": "^3.0.2",
-    "supertest": "^6.3.3"
+    "nodemon": "^3.0.2"
   }
 }
