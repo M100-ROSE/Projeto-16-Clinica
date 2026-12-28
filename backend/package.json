@@ -1,7 +1,7 @@
 {
   "name": "projeto-16-clinica-backend",
   "version": "1.0.0",
-  "description": "Clinica — consultas, pacientes e cálculo de encaixe.",
+  "description": "Clínica — API Express para pacientes, médicos, consultas e prontuários.",
   "main": "server.js",
   "scripts": {
     "start": "node server.js",
